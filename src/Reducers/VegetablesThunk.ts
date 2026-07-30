@@ -4,7 +4,7 @@ export const fetchVegetables = createAsyncThunk(
     "vegetables/fetchVegetables",
     async (_, {rejectWithValue}) => {
         try {
-            const res = await fetch("https://res.cloudinary.com/sivadass/raw/upload/v1535817394/json/products.json1");
+            const res = await fetch("https://res.cloudinary.com/sivadass/raw/upload/v1535817394/json/products.json");
 
             if (!res.ok) {
                 throw new Error("Fetch failed!");
