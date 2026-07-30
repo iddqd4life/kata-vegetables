@@ -2,30 +2,22 @@ import {Button, Card, Group, Image, Stack, Text} from "@mantine/core";
 import type VegetableObject from "../../Types/VegetableObject.ts";
 import {IconShoppingCart} from "@tabler/icons-react";
 import Stepper from "../Stepper/Stepper.tsx";
-import useCart from "../../Hooks/useCart.ts";
+import {useTypedDispatch, useTypedSelector} from "../../Hooks/redux.ts";
+import {addToCart, changeAmount} from "../../Slices/cart.ts";
 
 const VegetableCard = ({vegetable}: { vegetable: VegetableObject }) => {
     const [splitName, splitWeight] = vegetable.name.split(" - ");
-    const {cartData, dispatchCart} = useCart();
+
+    const cartData = useTypedSelector(state => state.cart.cartData);
+    const dispatch = useTypedDispatch();
+
     const cartItem = cartData.find(item => item.id === vegetable.id);
     const amount = cartItem?.amount ?? 0;
 
-    const inc = () => dispatchCart({
-        type: "CHANGE_AMOUNT",
-        id: vegetable.id,
-        amount: amount + 1,
-    });
+    const inc = () => dispatch(changeAmount({ id: vegetable.id, amount: amount + 1 }));
+    const dec = () => dispatch(changeAmount({ id: vegetable.id, amount: amount - 1 }));
 
-    const dec = () => dispatchCart({
-        type: "CHANGE_AMOUNT",
-        id: vegetable.id,
-        amount: amount - 1,
-    });
-
-    const addItemHandler = () => dispatchCart({
-        type: "ADD_ITEM",
-        item: vegetable,
-    })
+    const addItemHandler = () => dispatch(addToCart(vegetable));
 
     return (
         <Card p={16} radius={24}>

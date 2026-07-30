@@ -1,11 +1,11 @@
 import {Badge, Button, Group, Popover} from "@mantine/core";
 import Logo from "../../UI/Logo/Logo.tsx";
 import {IconShoppingCart} from "@tabler/icons-react";
-import useCart from "../../Hooks/useCart.ts";
 import Cart from "../../UI/Cart/Cart.tsx";
+import {useTypedSelector} from "../../Hooks/redux.ts";
 
 const Header = () => {
-    const {cartData} = useCart();
+    const cartData = useTypedSelector(state => state.cart.cartData);
 
     return (
         <Group justify="space-between">

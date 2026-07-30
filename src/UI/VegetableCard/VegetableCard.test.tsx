@@ -2,10 +2,12 @@ import {describe, expect, it} from "vitest";
 import type VegetableObject from "../../Types/VegetableObject.ts";
 import type {ReactNode} from "react";
 import {MantineProvider} from "@mantine/core";
-import CartProvider from "../../Providers/CartProvider.tsx";
 import {render, screen} from "@testing-library/react";
 import VegetableCard from "./VegetableCard.tsx";
 import userEvent from "@testing-library/user-event";
+import ReduxStore from "../../Providers/ReduxStore.tsx";
+import {clearCart} from "../../Slices/cart.ts";
+import store from "../../Store/store.ts";
 
 const mockCartItem: VegetableObject = {
     id: 1337,
@@ -17,11 +19,15 @@ const mockCartItem: VegetableObject = {
 
 const wrapper = ({children}: {children: ReactNode}) => (
     <MantineProvider>
-        <CartProvider>{children}</CartProvider>
+        <ReduxStore>{children}</ReduxStore>
     </MantineProvider>
 )
 
 describe('VegetableCard component', () => {
+    beforeEach(() => {
+        store.dispatch(clearCart());
+    })
+
    it("should renders correctly", () => {
         render(<VegetableCard vegetable={mockCartItem} />, { wrapper });
         expect(screen.getByText("Cucumber")).toBeInTheDocument();

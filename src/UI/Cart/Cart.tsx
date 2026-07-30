@@ -1,10 +1,10 @@
 import {Flex, Stack, Image, Text} from "@mantine/core";
-import useCart from "../../Hooks/useCart.ts";
 import CartItem from "../CartItem/CartItem.tsx";
 import EmptyCart from "../../assets/images/svg/cart_empty.svg";
+import {useTypedSelector} from "../../Hooks/redux.ts";
 
 const Cart = () => {
-    const {cartData} = useCart();
+    const cartData = useTypedSelector(state => state.cart.cartData);
 
     const totalAmount = cartData.reduce(
         (acc, item) => acc += (item.amount * item.price), 0

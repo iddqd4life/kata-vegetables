@@ -1,8 +1,9 @@
 import {Flex, Image, Stack, Text} from "@mantine/core";
 import type CartObject from "../../Types/CartObject.ts";
 import Stepper from "../Stepper/Stepper.tsx";
-import useCart from "../../Hooks/useCart.ts";
 import styles from "./CartItem.module.scss";
+import {useTypedDispatch} from "../../Hooks/redux.ts";
+import {changeAmount} from "../../Slices/cart.ts";
 
 interface ICartItemProps {
     item: CartObject;
@@ -10,19 +11,11 @@ interface ICartItemProps {
 
 const CartItem = ({item}: ICartItemProps) => {
     const [name, weight] = item.name.split(" - ");
-    const {dispatchCart} = useCart();
 
-    const inc = () => dispatchCart({
-        type: "CHANGE_AMOUNT",
-        id: item.id,
-        amount: item.amount + 1,
-    });
+    const dispatch = useTypedDispatch();
 
-    const dec = () => dispatchCart({
-        type: "CHANGE_AMOUNT",
-        id: item.id,
-        amount: item.amount - 1,
-    });
+    const inc = () => dispatch(changeAmount({ id: item.id, amount: item.amount + 1 }));
+    const dec = () => dispatch(changeAmount({ id: item.id, amount: item.amount - 1 }));
 
     return (
         <Flex gap={12} direction="row" className={styles.item}>
