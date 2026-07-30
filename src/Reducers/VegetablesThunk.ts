@@ -12,7 +12,7 @@ export const fetchVegetables = createAsyncThunk(
 
             return await res.json();
         } catch (error) {
-            return rejectWithValue(error.message);
+            return rejectWithValue(error instanceof Error ? error.message : "some error occured");
         }
     }
 )
